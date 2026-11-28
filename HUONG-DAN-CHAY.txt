@@ -1,0 +1,241 @@
+============================================================
+ BAI TAP JAVA RMI - GIAI PHUONG TRINH BAC 2
+ Ten dich vu RMI: gptb2
+ MSSV: 2351220193
+============================================================
+
+CAU TRUC FILE
+  src\PhuongTrinhBac2.java       - Remote interface (Client + Server deu can)
+  src\PhuongTrinhBac2Impl.java   - Lop cai dat, xu ly + kiem tra du lieu
+  src\Server.java                - Dang ky dich vu "gptb2" vao registry
+  src\Client.java                - Lookup, nhap lien tuc a;b;c, go "x" de thoat
+  src\run-PhuongTrinhBac2.bat    - Bien dich remote interface
+  src\run-PhuongTrinhBac2Impl.bat
+                                 - Bien dich lop cai dat + sinh Stub/Skeleton
+  src\run-Server.bat             - Mo rmiregistry 1099 + chay Server
+  src\run-Client.bat             - Chay Client
+  dung-jdk8.bat                  - Chuyen cua so CMD sang dung JDK 8
+
+DOI CHIEU VOI YEU CAU TRONG SLIDE "CHAP 07 - RMI"
+  1. Dinh nghia remote interface        -> PhuongTrinhBac2.java (extends Remote)
+  2. Hien thuc remote object            -> PhuongTrinhBac2Impl.java
+                                           (extends UnicastRemoteObject)
+  3. Chuong trinh phia client           -> Client.java
+  4. Bien dich cac file java            -> javac -d classes src\*.java
+  5. Sinh Stub (client) + Skeleton      -> rmic -vcompat PhuongTrinhBac2Impl
+  6. Khoi dong RMI registry             -> rmiregistry 1099
+  7. Khoi dong doi tuong phia server    -> java Server
+  8. Chay chuong trinh phia client      -> java Client
+  Bai tap slide: Client nhap lien tuc a;b;c, dung lai khi go "x"  -> DA LAM
+
+------------------------------------------------------------
+ CHUAN BI: MAY DANG CO 2 BAN JDK
+------------------------------------------------------------
+  JDK 21 : C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
+  JDK 8  : C:\Program Files\Eclipse Adoptium\jdk-8.0.512.9-hotspot
+
+JDK 21 KHONG con lenh rmic (Oracle xoa tu JDK 15).
+=> Phai dung JDK 8 de co lenh rmic.
+
+MOI cua so CMD dung cho bai nay deu phai chay dung-jdk8.bat TRUOC:
+
+    G:
+    cd G:\java-rmi-gptb2
+    dung-jdk8.bat
+
+Man hinh se in ra "javac 1.8.0_512" -> dung JDK 8, OK.
+
+LUU Y: dung-jdk8.bat chi co tac dung trong cua so CMD dang mo.
+       Mo cua so moi thi phai chay lai.
+
+------------------------------------------------------------
+ CAC LENH CHAY TREN MS DOS (CMD)
+------------------------------------------------------------
+
+######## CUA SO CMD SO 1 ########
+
+[ANH 1] BIEN DICH FILE
+    G:
+    cd G:\java-rmi-gptb2
+    dung-jdk8.bat
+    javac -d classes src\*.java
+    dir classes\*.class
+
+  -> Thay 4 file: Client.class, PhuongTrinhBac2.class,
+                  PhuongTrinhBac2Impl.class, Server.class
+
+
+[ANH 2] BIEN DICH SKELETON / STUB
+    cd classes
+    rmic -vcompat PhuongTrinhBac2Impl
+    dir *.class
+
+  -> Sinh them 2 file:
+       PhuongTrinhBac2Impl_Skel.class   (skeleton - phia Server)
+       PhuongTrinhBac2Impl_Stub.class   (stub     - phia Client)
+
+  Co mot dong Warning noi skeleton da deprecated.
+  Day KHONG phai loi, cu chup binh thuong.
+
+  (Neu chay "rmic PhuongTrinhBac2Impl" khong co -vcompat
+   thi chi sinh ra _Stub.class, khong co _Skel.class)
+
+
+######## CUA SO CMD SO 2 - DE NGUYEN, KHONG DONG ########
+
+[ANH 3] CHAY RMI REGISTRY
+    G:
+    cd G:\java-rmi-gptb2
+    dung-jdk8.bat
+    cd classes
+    rmiregistry 1099
+
+  -> Cua so nay treo, khong in gi them. Do la BINH THUONG.
+     Ctrl+C de dung khi da xong bai.
+
+
+######## CUA SO CMD SO 3 - DE NGUYEN, KHONG DONG ########
+
+[ANH 4] CHAY SERVER
+    G:
+    cd G:\java-rmi-gptb2
+    dung-jdk8.bat
+    cd classes
+    java Server
+
+  -> In ra:
+     [*] Su dung rmiregistry dang chay san o port 1099
+     ==========================================
+       SERVER GIAI PHUONG TRINH BAC 2 DA CHAY
+       Ten dich vu : gptb2
+       Dia chi     : rmi://localhost:1099/gptb2
+     ==========================================
+     Dang cho Client ket noi... (Ctrl+C de dung)
+
+  Dong dau "Su dung rmiregistry dang chay san" chung to Server dang
+  dung rmiregistry o CUA SO SO 2. Neu thay "Da tao RMI registry noi
+  bo" thi la cua so so 2 chua chay (Server van chay duoc, nhung anh
+  chup khong the hien buoc rmiregistry).
+
+
+######## CUA SO CMD SO 4 ########
+
+[ANH 5] CHAY CLIENT - truyen tham so truc tiep
+    G:
+    cd G:\java-rmi-gptb2
+    dung-jdk8.bat
+    cd classes
+    java Client 1 -3 2
+
+
+[ANH 6] CHAY CLIENT - lan luot cac truong hop con lai
+    java Client 1 2 1
+    java Client 1 1 1
+    java Client 0 2 4
+
+
+[ANH 8] CHAY CLIENT - CHE DO NHAP BAN PHIM, THOAT BANG "x"
+    java Client
+
+  Khong truyen tham so thi Client chuyen sang che do nhap lien tuc.
+  Go lan luot cac gia tri sau, moi gia tri mot dong, Enter sau moi dong:
+
+       1        -3       2        <- phuong trinh thu 1
+       1        2        1        <- phuong trinh thu 2
+       abc                        <- thu nhap sai, chuong trinh hoi lai
+       1        1        1        <- phuong trinh thu 3
+       x                          <- thoat
+
+  -> Cuoi cung in ra: "Da thoat chuong trinh Client. Tam biet!"
+
+
+[ANH 7] LOG PHIA SERVER
+  Sau khi chay Client xong, quay lai CUA SO SO 3.
+  Server in ra moi lan nhan yeu cau:
+
+     [SERVER] Nhan yeu cau tu Client: a=1.0, b=-3.0, c=2.0
+     [SERVER] Tra ket qua ve Client.
+
+  Chup cua so nay. Day la bang chung Server that su xu ly du lieu
+  chu khong phai Client tu tinh.
+
+
+[ANH 9] LOG PHIA SERVER SAU PHIEN NHAP BAN PHIM
+  Sau khi chay xong [ANH 8], cua so Server da ghi lai toan bo cac
+  lan Client goi sang trong phien nhap tay. Chup them cua so nay.
+
+------------------------------------------------------------
+ CACH NHANH: CHAY BANG CAC FILE .BAT TRONG THU MUC src
+------------------------------------------------------------
+  Cac file run-*.bat tu goi dung-jdk8.bat, tu ve thu muc goc
+  cua bai va tu bien dich truoc khi chay. Co the nhap dup chuot
+  hoac chay trong CMD. Thu muc classes van duoc tao o thu muc
+  goc (canh src), khong nam trong src.
+
+  1. src\run-PhuongTrinhBac2.bat
+       javac -d classes src\PhuongTrinhBac2.java
+
+  2. src\run-PhuongTrinhBac2Impl.bat
+       Bien dich PhuongTrinhBac2Impl.java, roi
+       rmic -vcompat PhuongTrinhBac2Impl
+       -> sinh PhuongTrinhBac2Impl_Stub.class va _Skel.class
+
+  3. src\run-Server.bat          (DE NGUYEN CUA SO NAY)
+       Bien dich Server + Impl, sinh Stub/Skeleton,
+       mo "rmiregistry 1099" o MOT CUA SO MOI,
+       cho 2 giay roi chay "java Server".
+       Server in "Su dung rmiregistry dang chay san o port 1099".
+       Ctrl+C de dung Server; dong ca cua so rmiregistry.
+
+  4. src\run-Client.bat          (chay SAU khi Server da chay)
+       src\run-Client.bat              -> nhap a, b, c tu ban phim,
+                                          go "x" de thoat
+       src\run-Client.bat 1 -3 2       -> truyen thang a b c
+
+  Buoc 1 va 2 khong bat buoc (buoc 3, 4 da tu bien dich),
+  dung khi muon chup rieng anh bien dich va anh rmic.
+
+  Neu bao loi "[LOI] Khong tim thay JDK 8 tren may"
+    -> cai JDK 8:  winget install EclipseAdoptium.Temurin.8.JDK
+
+  LUU Y: anh nop bai (bien dich, skeleton, registry, server,
+  client) van nen chup theo cac lenh CMD o phan tren cho ro rang.
+
+------------------------------------------------------------
+ BO SO LIEU VA KET QUA MONG DOI
+------------------------------------------------------------
+  a=1  b=-3  c=2   -> Delta = 1 > 0 : x1 = 2.0000 ; x2 = 1.0000
+  a=1  b=2   c=1   -> Delta = 0     : nghiem kep x = -1.0000
+  a=1  b=1   c=1   -> Delta = -3 < 0: vo nghiem thuc
+                      (nghiem phuc -0.5 +/- 0.8660i)
+  a=0  b=2   c=4   -> SERVER BAO LOI: he so a phai khac 0
+  nhap "abc"       -> CLIENT hoi lai, khong crash
+  nhap "x"         -> CLIENT thoat
+
+------------------------------------------------------------
+ LOI THUONG GAP
+------------------------------------------------------------
+ "'rmic' is not recognized..."
+    -> Chua chay dung-jdk8.bat trong cua so CMD nay.
+
+ "'dung-jdk8.bat' is not recognized..." (nhung file CO trong thu muc)
+    -> Go kem dau ./ o truoc:   .\dung-jdk8.bat
+
+ "Connection refused to host: localhost"
+    -> Chua chay rmiregistry, hoac da dong cua so so 2 / so 3.
+
+ "Port already in use" khi chay rmiregistry
+    -> Con tien trinh rmiregistry cu. Dong cua so CMD KHONG giet
+       tien trinh java con. Dung Task Manager tat rmiregistry.exe
+       va java.exe, hoac chay:
+          taskkill /F /IM rmiregistry.exe
+          taskkill /F /IM java.exe
+
+ "ClassNotFoundException: PhuongTrinhBac2"
+    -> Chua "cd classes" truoc khi chay java.
+
+ "UnsupportedClassVersionError" khi chay rmic
+    -> File .class dang do JDK 21 bien dich. Xoa het file .class
+       trong thu muc classes roi bien dich lai bang JDK 8:
+          del classes\*.class
+          javac -d classes src\*.java
